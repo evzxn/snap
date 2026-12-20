@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-style="interference">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Snap exhibition studies. Historical NFL games interpreted through trained machine learning and procedural artwork.">
+<title>snap</title>
+<link rel="icon" type="image/png" href="snap.png">
+<link rel="stylesheet" href="style.css?v=snap23"><script type="module" src="app.js?v=snap23"></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="wordmark" href="#top" aria-label="snap, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>snap</a>
+  <span class="brandnote">an exhibition of the improbable / nfl</span>
+  <a class="quietlink" href="#collection">collection</a>
+</header>
+<main id="top">
+  <section class="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title">against the odds</h1>
+    <p>ten nfl games, told through the changing odds of a win. pick a game and follow the winning team’s chances from left to right. the light rises as their chances improve and falls as they slip. the shaded band shows how similar games usually unfolded.</p>
+  </section>
+  <section class="exhibit" hidden tabindex="-1" aria-labelledby="exhibit-title">
+    <div class="game-placard">
+      <div class="game-meta"><span id="game-round">afc divisional round</span><span id="game-date">jan 23, 2022</span><span id="game-venue">arrowhead stadium · kansas city</span></div>
+      <div class="scoreboard" aria-label="Score at selected game time">
+        <div class="score-team"><img id="team-logo-0" src="media/buf.png" alt=""><span id="team-name-0">buffalo bills</span><strong id="team-score-0">0</strong></div>
+        <span class="score-separator">:</span>
+        <div class="score-team away"><strong id="team-score-1">0</strong><span id="team-name-1">kansas city chiefs</span><img id="team-logo-1" src="media/kc.png" alt=""></div>
+      </div><span class="score-status" id="score-status">game clock</span>
+    </div>
+    <div class="stage">
+      <canvas id="art" aria-label="Procedural artwork responding to model-estimated win probability divergence" role="img"></canvas>
+      <div class="stage-shade"></div>
+      <div class="exhibit-heading">
+        <p class="eyebrow" id="matchup">buffalo / kansas city</p>
+        <h1 id="exhibit-title">13 seconds</h1>
+      </div>
+      <div class="swing-readout" id="swing-readout" hidden>
+        <span class="eyebrow" id="swing-label">estimated win probability</span>
+        <div class="swing-values"><strong id="swing-before"></strong><span id="swing-divider"></span><strong id="swing-after"></strong></div>
+        <p id="swing-caption"></p>
+      </div>
+    </div>
+    <div class="timeline">
+      <button class="play" id="play" aria-label="Play timeline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4l12 8-12 8z"/></svg></button>
+      <div class="scrub">
+        <div class="quarters" id="quarters" aria-hidden="true"></div>
+        <div class="event-track" id="event-track" aria-hidden="true"></div>
+        <input id="progress" type="range" min="0" max="1000" value="0" aria-label="Elapsed game time">
+      </div>
+      <span id="progress-label" class="progress-label">0:00</span>
+    </div>
+    <div class="swing-nav" id="swing-nav" hidden><span class="eyebrow">defining moments</span><div id="swing-buttons"></div></div>
+    <div class="event-detail">
+      <div class="event-nav"><button id="previous-event" aria-label="Previous scoring or turnover event">prev</button><button id="next-event" aria-label="Next scoring or turnover event">next</button></div>
+      <div class="event-copy"><span id="event-time" class="eyebrow"></span><p id="event-description"></p></div>
+      <a id="game-source" class="quietlink" href="https://www.pro-football-reference.com/boxscores/202201230kan.htm" target="_blank" rel="noopener">game record</a>
+    </div>
+    <section class="trajectory-study" aria-labelledby="rarity-title">
+      <div class="trajectory-head"><h2 id="rarity-title">the improbable, measured</h2></div>
+      <p class="signature-copy" id="signature-copy"></p>
+      <div class="rarity-grid">
+        <div><span class="eyebrow">sustained divergence</span><strong id="mean-value">—</strong><small id="mean-rank"></small><div class="rarity-track"><i id="mean-bar"></i></div><p>average distance from the reference trajectory</p></div>
+        <div><span class="eyebrow">peak divergence</span><strong id="peak-value">—</strong><small id="peak-rank"></small><div class="rarity-track"><i id="peak-bar"></i></div><p>largest distance from the reference trajectory</p></div>
+        <div><span class="eyebrow">two-minute swing</span><strong id="swing-value">—</strong><small id="swing-rank"></small><div class="rarity-track"><i id="swing-bar"></i></div><p>largest probability change in two minutes of game clock</p></div>
+      </div>
+    </section>
+  </section>
+  <section class="collection" id="collection" aria-labelledby="collection-title">
+    <div class="collection-heading"><h2 id="collection-title">the collection</h2></div>
+    <div class="exhibit-grid"></div>
+  </section>
+</main>
+<section class="methodology" aria-label="Model and methodology"><details><summary><span>behind the model</span><small id="training-summary">model evaluation</small></summary><div class="method-content">
+<p>snap uses historical nfl play data to estimate each team’s chance of winning before every snap.</p>
+<p>a two-minute swing in the 99th percentile means only about 3 of 300 comparable winners saw a bigger shift.</p>
+<p>all ten featured games were excluded from training.</p>
+
+<details><summary>training and test results</summary>
+<p id="method-copy"></p>
+<p>lower brier scores and log loss mean better probability estimates. higher auc means the model ranks winners above losers more often.</p>
+<table><thead><tr><th>held-out model</th><th>brier ↓</th><th>log loss ↓</th><th>auc ↑</th><th>last 2 min brier ↓</th></tr></thead><tbody id="metric-table"></tbody></table>
+<p id="paired-evidence"></p><p id="early-era"></p>
+<h3>calibration</h3><p>how often did teams actually win at each estimated probability?</p>
+<table><thead><tr><th>model</th><th>mean estimate</th><th>observed win fraction</th><th>states</th></tr></thead><tbody id="calibration-table"></tbody></table>
+<p>each game stays in one data split. games with more plays carry more weight. rule changes, injuries and neutral venues can affect accuracy.</p>
+</details>
+<details><summary>overtime and rule changes</summary>
+<p>the overtime model accounts for score, field position, down, distance and which teams have had the ball. it estimates possession history from changes on offense, so unusual special teams plays can be missed. <a href="https://static.clubs.nfl.com/image/upload/saints/bvaqvsl0fwdhlxu6wnw2.pdf#page=314" target="_blank" rel="noopener">nfl overtime rule history</a></p>
+<table><thead><tr><th>overtime test</th><th>games</th><th>states</th><th>brier ↓</th><th>neutral ↓</th><th>log loss ↓</th></tr></thead><tbody id="ot-table"></tbody></table>
+<p id="ot-evidence"></p>
+</details>
+<p><a href="https://github.com/nflverse/nflverse-data" target="_blank" rel="noopener">data: nflverse (cc by 4.0)</a></p>
+</div></details></section>
+</body></html>
